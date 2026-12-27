@@ -135,6 +135,7 @@ export function MagazinePageView({
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
+                  objectPosition: page.photos[0].objectPosition || 'center 25%',
                   cursor: 'zoom-in',
                 }}
               />
@@ -208,6 +209,7 @@ export function MagazinePageView({
                   alt={stripMd(page.photos[0].caption || cleanTitle)}
                   data-zoom-src={page.photos[0].src}
                   data-zoom-caption={stripMd(page.photos[0].caption || cleanTitle)}
+                  style={{ objectPosition: page.photos[0].objectPosition || 'center 22%' }}
                 />
               )}
             </div>
@@ -246,7 +248,12 @@ export function MagazinePageView({
                   alt={stripMd(page.photos[0].caption || cleanTitle)}
                   data-zoom-src={page.photos[0].src}
                   data-zoom-caption={stripMd(page.photos[0].caption || cleanTitle)}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: page.photos[0].objectPosition || 'center 22%',
+                  }}
                 />
               )}
             </div>
@@ -274,7 +281,10 @@ export function MagazinePageView({
                     alt={stripMd(page.photos[0].caption || cleanTitle)}
                     data-zoom-src={page.photos[0].src}
                     data-zoom-caption={stripMd(page.photos[0].caption || cleanTitle)}
-                    style={{ cursor: 'zoom-in' }}
+                    style={{
+                      cursor: 'zoom-in',
+                      objectPosition: page.photos[0].objectPosition || 'center 22%',
+                    }}
                   />
                 )}
               </div>

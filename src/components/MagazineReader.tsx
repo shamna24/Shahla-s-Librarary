@@ -5,6 +5,7 @@ import {
   Bookmark,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Grid,
   Maximize2,
   Minimize2,
@@ -266,6 +267,19 @@ export function MagazineReader({
         </div>
 
         <div className="reader-tools">
+          {book.externalGalleryUrl && (
+            <a
+              href={book.externalGalleryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="reader-tool-btn"
+              title="Open full Google Photos album"
+              style={{ color: '#e2bd7e', borderColor: 'rgba(226, 189, 126, 0.3)', textDecoration: 'none' }}
+            >
+              <ExternalLink size={13} />
+              <span>{book.externalGalleryLabel || 'Full Album'}</span>
+            </a>
+          )}
           <button
             type="button"
             className="reader-tool-btn"

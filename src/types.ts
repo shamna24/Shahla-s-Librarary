@@ -26,6 +26,7 @@ export interface MagazinePhoto {
   src: string;
   caption?: string;
   alt?: string;
+  objectPosition?: string;
 }
 
 export interface MagazinePage {
@@ -65,6 +66,8 @@ export interface MagazineBook {
   updatedAt: number;
   pages: MagazinePage[];
   bookmarks: number[]; // page indices
+  externalGalleryUrl?: string;
+  externalGalleryLabel?: string;
 }
 
 export interface LibrarySettings {

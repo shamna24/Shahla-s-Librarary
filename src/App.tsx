@@ -64,13 +64,38 @@ export default function App() {
       if (!active) return;
 
       if (storedBooks.length > 0) {
-        // Merge any newly added default seed editions (e.g. Hyderabad) without overwriting user edits
-        const existingIds = new Set(storedBooks.map((b) => b.id));
+        // Merge newly added seed volumes & enrich seed books with new metadata (e.g. external album link)
+        const seedById = new Map(SEED_BOOKS.map((sb) => [sb.id, sb]));
+        let changed = false;
+        const enriched = storedBooks.map((b) => {
+          const seed = seedById.get(b.id);
+          if (!seed) return b;
+          let nextBook = b;
+          if (seed.externalGalleryUrl && !b.externalGalleryUrl) {
+            changed = true;
+            nextBook = {
+              ...nextBook,
+              externalGalleryUrl: seed.externalGalleryUrl,
+              externalGalleryLabel: seed.externalGalleryLabel,
+            };
+          }
+          // Auto-refresh non-custom Hyderabad seed book when we publish curated layout updates
+          if (b.id === 'book-hyderabad' && !b.isCustom && (b.updatedAt || 0) < seed.updatedAt) {
+            changed = true;
+            nextBook = {
+              ...nextBook,
+              pages: seed.pages,
+              updatedAt: seed.updatedAt,
+            };
+          }
+          return nextBook;
+        });
+        const existingIds = new Set(enriched.map((b) => b.id));
         const missingSeeds = SEED_BOOKS.filter((sb) => !existingIds.has(sb.id));
-        if (missingSeeds.length > 0) {
-          await saveAllBooks(missingSeeds);
+        if (missingSeeds.length > 0 || changed) {
+          await saveAllBooks([...enriched, ...missingSeeds]);
         }
-        setBooks([...storedBooks, ...missingSeeds].sort((a, b) => a.createdAt - b.createdAt));
+        setBooks([...enriched, ...missingSeeds].sort((a, b) => a.createdAt - b.createdAt));
       } else {
         await saveAllBooks(SEED_BOOKS);
       }

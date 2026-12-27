@@ -503,7 +503,7 @@ export function BookshelfView({
             ))}
           </div>
           <div className="v-shelf-plank">
-            <div className="v-shelf-plaque">Maison Mémoire · Permanent Archive</div>
+            <div className="v-shelf-plaque">Shahla Mémoire · Permanent Archive</div>
           </div>
         </div>
       </div>

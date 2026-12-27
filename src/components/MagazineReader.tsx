@@ -344,7 +344,7 @@ export function MagazineReader({
               <div className="magazine-spine-ridge" aria-hidden="true" />
               <div className="magazine-cover-overlay" style={{ padding: '1.8rem 1.65rem 1.9rem 2rem' }}>
                 <div className="cover-top-bar">
-                  <span className="cover-masthead" style={{ fontSize: '0.9rem' }}>Maison Mémoire</span>
+                  <span className="cover-masthead" style={{ fontSize: '0.9rem' }}>Shahla Mémoire</span>
                   <span className="cover-issue">Vol. {book.volumeNumber}</span>
                 </div>
                 <div className="cover-bottom-copy">
@@ -416,7 +416,7 @@ export function MagazineReader({
             <div className="mag-page-texture" aria-hidden="true" />
             <div style={{ position: 'relative', zIndex: 2, maxWidth: '28ch' }}>
               <span style={{ fontSize: '0.62rem', letterSpacing: '0.28em', textTransform: 'uppercase', opacity: 0.72 }}>
-                Maison Mémoire
+                Shahla Mémoire
               </span>
               <div style={{ width: 32, height: 1, background: 'currentColor', margin: '1.1rem auto', opacity: 0.45 }} />
               <h3 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: '1.85rem', margin: 0 }}>

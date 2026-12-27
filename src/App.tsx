@@ -4,6 +4,7 @@ import {
   Plus,
   Search,
   Settings,
+  Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -69,10 +70,27 @@ export default function App() {
       }
 
       if (storedSettings) {
-        // Always open on the vintage library bookcase shelf as requested
-        const migrated: LibrarySettings = { ...storedSettings, viewMode: 'bookshelf' };
+        // Always open on the vintage library bookcase shelf & migrate default brand name
+        const nextTitle =
+          !storedSettings.libraryTitle || storedSettings.libraryTitle === 'Maison Mémoire'
+            ? 'Shahla Mémoire'
+            : storedSettings.libraryTitle;
+        const nextOwner =
+          !storedSettings.ownerName || storedSettings.ownerName === 'Amina & Family'
+            ? 'Shahla & Family'
+            : storedSettings.ownerName;
+        const migrated: LibrarySettings = {
+          ...storedSettings,
+          libraryTitle: nextTitle,
+          ownerName: nextOwner,
+          viewMode: 'bookshelf',
+        };
         setSettings(migrated);
-        if (storedSettings.viewMode !== 'bookshelf') {
+        if (
+          storedSettings.viewMode !== 'bookshelf' ||
+          storedSettings.libraryTitle !== nextTitle ||
+          storedSettings.ownerName !== nextOwner
+        ) {
           await saveSettings(migrated);
         }
       } else {
@@ -219,7 +237,9 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <span className="brand-monogram">M</span>
+          <span className="brand-monogram">
+            {(settings.libraryTitle.trim()[0] || 'S').toUpperCase()}
+          </span>
           <div>
             <div className="brand-text-title">{settings.libraryTitle}</div>
             <div className="brand-text-sub">{settings.librarySubtitle}</div>
@@ -256,37 +276,97 @@ export default function App() {
         </div>
       </header>
 
-      {/* Compact Vintage Library Masthead so the Bookcase shines immediately above the fold */}
-      <section className="v-library-intro">
-        <div className="v-intro-copy">
+      {/* Dark-Academia Editorial Hero Section above the Vintage Library Bookcase */}
+      <section className="hero-section">
+        <div>
           <div className="hero-eyebrow">{settings.ownerName}</div>
-          <h1 className="v-intro-title">
-            Our Private <em>Heirloom</em> Library
+          <h1 className="hero-title">
+            Every memory, <em>bound</em> like a magazine.
           </h1>
-          <p className="v-intro-sub">
-            {books.length} bound volumes · {totalPages} curated pages · {totalMemories} cherished photographs — click any embossed spine or stacked book to open and turn real pages.
+          <p className="hero-subtitle">
+            An intimate digital library where your wedding, nikkah morning, sangeeth lights, and
+            island escapes live inside tactile heirloom volumes — turn every page by hand, exactly
+            like real glossy paper.
           </p>
-        </div>
-        <div className="v-intro-actions">
-          {featuredCenter && (
+          <div className="hero-cta-row">
+            {featuredCenter && (
+              <button
+                type="button"
+                className="btn-primary-editorial"
+                onClick={() => setReadingBookId(featuredCenter.id)}
+              >
+                <BookOpen size={15} />
+                <span>Open {featuredCenter.title}</span>
+              </button>
+            )}
             <button
               type="button"
               className="btn-secondary-editorial"
-              onClick={() => setReadingBookId(featuredCenter.id)}
+              onClick={() => setStudioState({ open: true, book: null })}
             >
-              <BookOpen size={14} />
-              <span>Open {featuredCenter.title}</span>
+              <Sparkles size={14} />
+              <span>Create a Volume</span>
             </button>
-          )}
-          <button
-            type="button"
-            className="btn-primary-editorial"
-            onClick={() => setStudioState({ open: true, book: null })}
-          >
-            <Plus size={14} />
-            <span>Bind New Book</span>
-          </button>
+          </div>
+
+          <div className="hero-stats">
+            <div>
+              <div className="hero-stat-num">{String(books.length).padStart(2, '0')}</div>
+              <div className="hero-stat-label">Magazines</div>
+            </div>
+            <div>
+              <div className="hero-stat-num">{String(totalPages).padStart(2, '0')}</div>
+              <div className="hero-stat-label">Curated Pages</div>
+            </div>
+            <div>
+              <div className="hero-stat-num">{String(totalMemories).padStart(2, '0')}</div>
+              <div className="hero-stat-label">Photographs</div>
+            </div>
+          </div>
         </div>
+
+        {/* Floating Layered Moodboard Covers */}
+        {featuredCenter && (
+          <div className="hero-stack-stage">
+            <div className="hero-stack-halo" aria-hidden="true" />
+            {featuredLeft && (
+              <button
+                type="button"
+                className="hero-float-card left"
+                onClick={() => setReadingBookId(featuredLeft.id)}
+                aria-label={`Open ${featuredLeft.title}`}
+              >
+                <img src={featuredLeft.coverImage} alt={featuredLeft.title} decoding="sync" fetchPriority="high" />
+              </button>
+            )}
+            {featuredRight && (
+              <button
+                type="button"
+                className="hero-float-card right"
+                onClick={() => setReadingBookId(featuredRight.id)}
+                aria-label={`Open ${featuredRight.title}`}
+              >
+                <img src={featuredRight.coverImage} alt={featuredRight.title} decoding="sync" fetchPriority="high" />
+              </button>
+            )}
+            <button
+              type="button"
+              className="hero-float-card center"
+              onClick={() => setReadingBookId(featuredCenter.id)}
+              aria-label={`Open ${featuredCenter.title}`}
+            >
+              <img src={featuredCenter.coverImage} alt={featuredCenter.title} decoding="sync" fetchPriority="high" />
+              <div className="hero-cover-caption">
+                <span>Vol. {featuredCenter.volumeNumber} · {featuredCenter.date}</span>
+                <strong>{featuredCenter.title}</strong>
+              </div>
+            </button>
+            <div className="hero-stamp" aria-hidden="true">
+              <p>saved for always</p>
+              <small>Real page turns</small>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Main Floor-to-Ceiling Vintage Library Bookcase */}

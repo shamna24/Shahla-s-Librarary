@@ -28,7 +28,7 @@ export function SettingsModal({
   const handleSave = () => {
     onSaveSettings({
       ...settings,
-      libraryTitle: libraryTitle.trim() || 'Maison Mémoire',
+      libraryTitle: libraryTitle.trim() || 'Shahla Mémoire',
       librarySubtitle: librarySubtitle.trim() || 'A Private Heirloom Library',
       ownerName: ownerName.trim() || 'Private Collection',
       soundEnabled,
@@ -54,7 +54,7 @@ export function SettingsModal({
         <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div className="form-field">
             <label>Library Name</label>
-            <input value={libraryTitle} onChange={(e) => setLibraryTitle(e.target.value)} placeholder="Maison Mémoire" />
+            <input value={libraryTitle} onChange={(e) => setLibraryTitle(e.target.value)} placeholder="Shahla Mémoire" />
           </div>
           <div className="form-field">
             <label>Tagline</label>
@@ -62,7 +62,7 @@ export function SettingsModal({
           </div>
           <div className="form-field">
             <label>Owner / Family Name</label>
-            <input value={ownerName} onChange={(e) => setOwnerName(e.target.value)} placeholder="Amina & Family" />
+            <input value={ownerName} onChange={(e) => setOwnerName(e.target.value)} placeholder="Shahla & Family" />
           </div>
 
           <label style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', fontSize: '0.88rem', cursor: 'pointer' }}>

@@ -55,8 +55,8 @@ export const COVER_THEME_PALETTES: Record<
 };
 
 export const DEFAULT_SETTINGS: LibrarySettings = {
-  ownerName: 'Amina & Family',
-  libraryTitle: 'Maison Mémoire',
+  ownerName: 'Shahla & Family',
+  libraryTitle: 'Shahla Mémoire',
   librarySubtitle: 'A Private Heirloom Library',
   soundEnabled: true,
   viewMode: 'bookshelf',

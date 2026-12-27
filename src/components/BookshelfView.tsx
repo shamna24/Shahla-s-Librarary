@@ -326,6 +326,19 @@ export function BookshelfView({
           books: books.slice(3, 6),
         });
       }
+    } else if (books.length <= 9) {
+      groups.push({
+        plaque: 'Shelf I · Sacred Vows & Celebrations',
+        books: books.slice(0, 3),
+      });
+      groups.push({
+        plaque: 'Shelf II · Escapes & Evening Editions',
+        books: books.slice(3, 6),
+      });
+      groups.push({
+        plaque: 'Shelf III · Journeys & City Stories',
+        books: books.slice(6),
+      });
     } else {
       for (let i = 0; i < books.length; i += 4) {
         const idx = Math.floor(i / 4) + 1;

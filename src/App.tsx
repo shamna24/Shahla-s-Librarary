@@ -64,7 +64,13 @@ export default function App() {
       if (!active) return;
 
       if (storedBooks.length > 0) {
-        setBooks(storedBooks.sort((a, b) => a.createdAt - b.createdAt));
+        // Merge any newly added default seed editions (e.g. Hyderabad) without overwriting user edits
+        const existingIds = new Set(storedBooks.map((b) => b.id));
+        const missingSeeds = SEED_BOOKS.filter((sb) => !existingIds.has(sb.id));
+        if (missingSeeds.length > 0) {
+          await saveAllBooks(missingSeeds);
+        }
+        setBooks([...storedBooks, ...missingSeeds].sort((a, b) => a.createdAt - b.createdAt));
       } else {
         await saveAllBooks(SEED_BOOKS);
       }

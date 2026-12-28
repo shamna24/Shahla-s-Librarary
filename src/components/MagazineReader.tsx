@@ -51,23 +51,16 @@ export function MagazineReader({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; caption?: string } | null>(null);
   const [bookScale, setBookScale] = useState(1);
-  const [isMobilePortrait, setIsMobilePortrait] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth < 760
-  );
 
-  // Track mobile portrait breakpoint so PageFlip cleanly switches between 1-page phone view & 2-page spread
+  // Lock background page scroll (both html and body) while reader modal is open
   useEffect(() => {
-    const onCheckPortrait = () => setIsMobilePortrait(window.innerWidth < 760);
-    window.addEventListener('resize', onCheckPortrait);
-    return () => window.removeEventListener('resize', onCheckPortrait);
-  }, []);
-
-  // Lock background page scroll while reader modal is open
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
     };
   }, []);
 
@@ -75,8 +68,8 @@ export function MagazineReader({
   // Front Cover + inner pages (+ spacer leaf if odd so Back Cover sits gracefully on left side) + Back Cover
   const needsSpacer = book.pages.length % 2 === 1;
   const bookKey = useMemo(
-    () => `${book.id}-${book.pages.length}-${book.updatedAt}-${isMobilePortrait ? 'm' : 'd'}`,
-    [book.id, book.pages.length, book.updatedAt, isMobilePortrait]
+    () => `${book.id}-${book.pages.length}-${book.updatedAt}`,
+    [book.id, book.pages.length, book.updatedAt]
   );
 
   useEffect(() => {
@@ -99,18 +92,19 @@ export function MagazineReader({
       clonedLeaves.push(clone);
     });
 
-    const basePageWidth = isMobilePortrait ? 390 : 468;
-    const basePageHeight = isMobilePortrait ? 542 : 650;
-    const baseSpreadWidth = isMobilePortrait ? basePageWidth : basePageWidth * 2;
+    const basePageWidth = 468;
+    const basePageHeight = 650;
+    const baseSpreadWidth = basePageWidth * 2;
 
     const updateFitScale = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const availH = Math.max(280, vh - (isMobilePortrait ? 152 : 175));
-      const availW = Math.max(240, vw - (isMobilePortrait ? 28 : 168));
+      const isNarrow = vw < 760;
+      const availH = Math.max(240, vh - (isNarrow ? 140 : 175));
+      const availW = Math.max(260, vw - (isNarrow ? 18 : 168));
       const scaleW = availW / baseSpreadWidth;
       const scaleH = availH / basePageHeight;
-      setBookScale(Math.min(1.06, Math.max(0.45, Math.min(scaleW, scaleH))));
+      setBookScale(Math.min(1.06, Math.max(0.32, Math.min(scaleW, scaleH))));
     };
 
     updateFitScale();
@@ -125,8 +119,8 @@ export function MagazineReader({
       maxHeight: 820,
       maxShadowOpacity: 0.54,
       drawShadow: true,
-      flippingTime: isMobilePortrait ? 650 : 760,
-      usePortrait: isMobilePortrait,
+      flippingTime: 740,
+      usePortrait: false,
       startZIndex: 0,
       autoSize: false,
       showCover: true,
@@ -192,7 +186,7 @@ export function MagazineReader({
       mountParent.innerHTML = '';
       pageFlipRef.current = null;
     };
-  }, [bookKey, isMobilePortrait]);
+  }, [bookKey]);
 
   // Keyboard navigation
   useEffect(() => {

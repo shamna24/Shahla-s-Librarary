@@ -1407,21 +1407,28 @@ body::before {
   }
 
   .reader-stage {
-    padding: 0.4rem 0.25rem;
+    padding: 0.4rem 0.2rem;
   }
 
-  .reader-nav-arrow {
-    width: 36px;
-    height: 36px;
-    opacity: 0.82;
+  .reader-stage .reader-nav-arrow {
+    width: 38px !important;
+    height: 38px !important;
+    opacity: 0.9 !important;
+    top: auto !important;
+    bottom: 22px !important;
+    transform: none !important;
   }
 
-  .reader-nav-arrow.prev {
-    left: 0.35rem;
+  .reader-stage .reader-nav-arrow:hover:not(:disabled) {
+    transform: scale(1.06) !important;
   }
 
-  .reader-nav-arrow.next {
-    right: 0.35rem;
+  .reader-stage .reader-nav-arrow.prev {
+    left: 22% !important;
+  }
+
+  .reader-stage .reader-nav-arrow.next {
+    right: 22% !important;
   }
 
   .reader-bottombar {

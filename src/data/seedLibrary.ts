@@ -699,7 +699,7 @@ export const SEED_BOOKS: MagazineBook[] = [
     ...COVER_THEME_PALETTES['rose-parchment'],
     isFavorite: true,
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 1,
-    updatedAt: 202612272335,
+    updatedAt: 202612281535,
     bookmarks: [2],
     pages: [
       {
@@ -841,6 +841,38 @@ export const SEED_BOOKS: MagazineBook[] = [
         ],
       },
       {
+        id: 'hyd-11-cols',
+        layout: 'full-bleed',
+        eyebrow: 'Marble Hall',
+        title: 'Columns & Crystal',
+        paperTone: 'cream',
+        photos: [
+          {
+            id: 'hyd-p11',
+            src: '/images/hyderabad/11-palace-columns.jpg',
+            caption: 'Warm afternoon sun dancing across white marble pillars and antique chandeliers.',
+            objectPosition: 'center 45%',
+          },
+        ],
+      },
+      {
+        id: 'hyd-12-path',
+        layout: 'editorial-portrait',
+        eyebrow: 'The Ascent',
+        title: 'Stone *Pathways*',
+        body: 'High weathered walls guided us straight toward the hilltop citadel, echoing with quiet footsteps and warm blue sky.',
+        handwrittenNote: 'Worth every single step uphill.',
+        paperTone: 'sand',
+        photos: [
+          {
+            id: 'hyd-p12',
+            src: '/images/hyderabad/12-fort-pathway.jpg',
+            caption: 'Walking the ancient walled pathway toward the hilltop fort.',
+            objectPosition: 'center 52%',
+          },
+        ],
+      },
+      {
         id: 'hyd-8b',
         layout: 'full-bleed',
         eyebrow: 'Golden Hour',
@@ -851,6 +883,70 @@ export const SEED_BOOKS: MagazineBook[] = [
             id: 'hyd-p9',
             src: '/images/hyderabad/09-stone-fort.jpg',
             caption: 'Golden afternoon beside the ancient weathered stone fort.',
+          },
+        ],
+      },
+      {
+        id: 'hyd-13-dome',
+        layout: 'full-bleed',
+        eyebrow: 'Grand Silhouette',
+        title: 'Beneath the Dome',
+        paperTone: 'ivory',
+        photos: [
+          {
+            id: 'hyd-p13',
+            src: '/images/hyderabad/13-royal-dome.jpg',
+            caption: 'Quiet awe before the soaring royal stone dome and clear sky.',
+            objectPosition: 'center 50%',
+          },
+        ],
+      },
+      {
+        id: 'hyd-14-door-close',
+        layout: 'polaroid-note',
+        eyebrow: 'Afternoon Pause',
+        title: 'Sun Hat & Shade',
+        body: 'Resting on cool old stone steps framed by centuries-old timber doors.',
+        handwrittenNote: 'The sweetest quiet breather.',
+        paperTone: 'cream',
+        photos: [
+          {
+            id: 'hyd-p14',
+            src: '/images/hyderabad/14-wooden-doorway-closeup.jpg',
+            caption: 'Warm smiles in the shaded archway.',
+            objectPosition: 'center 35%',
+          },
+        ],
+      },
+      {
+        id: 'hyd-15-door-wide',
+        layout: 'feature-split',
+        eyebrow: 'Architecture',
+        title: 'Old *Timber* Archway',
+        body: 'Weathered wooden doors, soft plaster walls, and a calm moment tucked right inside the shadows of history.',
+        handwrittenNote: 'Quietly timeless.',
+        paperTone: 'linen',
+        photos: [
+          {
+            id: 'hyd-p15',
+            src: '/images/hyderabad/15-wooden-doorway-wide.jpg',
+            caption: 'Framed symmetrically by weathered wood and ancient stone.',
+            objectPosition: 'center 62%',
+          },
+        ],
+      },
+      {
+        id: 'hyd-16-window',
+        layout: 'full-bleed',
+        eyebrow: 'Overlooking the City',
+        title: 'Window to the Sky',
+        paperTone: 'ivory',
+        photos: [
+          {
+            id: 'hyd-p16',
+            src: '/images/hyderabad/16-window-silhouette.jpg',
+            caption: 'Sitting face to face in the sunlit stone window above the misty city.',
+            objectPosition: 'center 48%',
           },
         ],
       },
@@ -883,7 +979,7 @@ export const SEED_BOOKS: MagazineBook[] = [
         layout: 'epilogue',
         eyebrow: 'End of Volume VII',
         title: 'Until Next Time, Hyderabad',
-        body: 'Charminar skies, Chowmahalla chandeliers, ancient stones, and sparkling night drives — forever bound on our shelf.',
+        body: 'Charminar skies, Chowmahalla chandeliers, ancient domes, stone windows, and sparkling night drives — forever bound on our shelf.',
         dateLabel: 'Return to Library',
         paperTone: 'ivory',
         photos: [],
